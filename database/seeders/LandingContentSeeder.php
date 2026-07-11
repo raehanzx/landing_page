@@ -13,7 +13,7 @@ class LandingContentSeeder extends Seeder
         $settings = [
             'brand_name'          => 'Rumah Imarah',
             'whatsapp_number'     => '0821-600-6002',
-            'whatsapp_link'       => '6282160062', // format untuk wa.me, tanpa tanda + atau 0 di depan
+            'whatsapp_link'       => '6282160062',
             'hero_eyebrow'        => "Rumah Pendidikan Qur'an Imarah",
             'hero_title_line1'    => 'Les Privat',
             'hero_title_line2'    => 'Mengaji',
@@ -28,6 +28,10 @@ class LandingContentSeeder extends Seeder
             'cta_desc'            => 'Hubungi kami untuk konsultasi jadwal dan biaya, tanpa ada paksaan.',
             'footer_org_name'     => "Rumah Pendidikan Qur'an Imarah",
             'footer_tagline'      => "Kelas Belajar Baca Al-Qur'an",
+
+            // ---- BARU: foto & lokasi, bisa diedit lewat CRUD "Teks Hero & Umum" ----
+            'footer_photo'        => 'site/kantor-imarah.jpg',
+            'maps_address'        => 'Rumah Pendidikan Quran Imarah, Palembang',
         ];
 
         foreach ($settings as $key => $value) {
@@ -63,7 +67,7 @@ class LandingContentSeeder extends Seeder
             ],
         ]);
 
-        // --- 3 caption galeri ---
+        // --- 3 caption galeri (ikon) ---
         DB::table('landing_moments')->truncate();
         DB::table('landing_moments')->insert([
             [
@@ -115,6 +119,23 @@ class LandingContentSeeder extends Seeder
                 'title' => 'Untuk Segala Usia',
                 'description' => 'Dirancang khusus untuk dewasa dan orang tua, dengan pendekatan yang sabar.',
                 'sort_order' => 4,
+                'created_at' => now(), 'updated_at' => now(),
+            ],
+        ]);
+
+        // --- Foto galeri (BARU, bisa diedit lewat CRUD "Galeri Foto") ---
+        DB::table('landing_gallery_photos')->truncate();
+        DB::table('landing_gallery_photos')->insert([
+            [
+                'image_path' => 'gallery/moment-1.jpg',
+                'caption'    => "Belajar berdua, saling menyimak bacaan Al-Qur'an",
+                'sort_order' => 1,
+                'created_at' => now(), 'updated_at' => now(),
+            ],
+            [
+                'image_path' => 'gallery/moment-2.jpg',
+                'caption'    => 'Satu pembimbing, beberapa murid, tetap penuh perhatian',
+                'sort_order' => 2,
                 'created_at' => now(), 'updated_at' => now(),
             ],
         ]);

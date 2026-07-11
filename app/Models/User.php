@@ -46,4 +46,12 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    /**
+     * Data tambahan pendaftaran guru (kalau user ini mendaftar sebagai guru).
+     */
+    public function guruProfile()
+    {
+        return $this->hasOne(GuruProfile::class);
+    }
 }

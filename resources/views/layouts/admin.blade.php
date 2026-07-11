@@ -93,6 +93,13 @@
           </li>
 
           <li class="nav-item">
+            <a href="{{ route('landing-gallery-photos.index') }}" class="nav-link {{ request()->routeIs('landing-gallery-photos.*') ? 'active' : '' }}">
+              <i class="nav-icon fas fa-camera-retro"></i>
+              <p>Galeri Foto</p>
+            </a>
+          </li>
+
+          <li class="nav-item">
             <a href="{{ url('/') }}" class="nav-link" target="_blank">
               <i class="nav-icon fas fa-external-link-alt"></i>
               <p>Lihat Landing Page</p>

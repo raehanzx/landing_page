@@ -8,6 +8,33 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('css/landing.css') }}">
+<style>
+  .why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: -50px;
+  margin-bottom: -50px;
+}
+
+/* Mengubah setiap item menjadi bentuk CARD */
+.why-item {
+  background: #ffffff;      /* Warna card putih */
+  padding: 24px;            /* Jarak dalam card */
+  border-radius: 12px;      /* Sudut melengkung */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Bayangan halus */
+}
+
+.visit-us{
+    display: flex;
+    align-items: flex-end;      /* sejajar di bagian bawah */
+    justify-content: flex-start;
+    gap: 30px;                  /* jarak rumah dan maps */
+    width: 100%;
+    margin-top: 50px;
+}
+</style>
+
 </head>
 <body>
 
@@ -22,7 +49,7 @@
     <div class="brand">
       <span class="brand-mark" style="background-color: #0a3b6e;">
       <img src="{{ asset('images/logo1.png') }}" alt="">
-    </span>
+      </span>
       <span class="brand-name">{{ $settings['brand_name'] ?? 'Rumah Imarah' }}</span>
     </div>
     <a class="topbar-cta" href="{{ $waLink }}" target="_blank" rel="noopener">
@@ -37,7 +64,7 @@
   <div class="hero-grid-bg" aria-hidden="true"></div>
   <svg class="deco star1" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 L23 15 L40 20 L23 25 L20 40 L17 25 L0 20 L17 15 Z"/></svg>
   <svg class="deco bolt1" viewBox="0 0 30 46" aria-hidden="true"><path d="M22 0 4 26h10L6 46l22-27H18Z"/></svg>
-  <svg class="deco star2" viewBox="0   0 40 40" aria-hidden="true"><path d="M20 0 L23 15 L40 20 L23 25 L20 40 L17 25 L0 20 L17 15 Z"/></svg>
+  <svg class="deco star2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 L23 15 L40 20 L23 25 L20 40 L17 25 L0 20 L17 15 Z"/></svg>
 
   <div class="hero-inner">
     <p class="eyebrow">{{ $settings['hero_eyebrow'] ?? "Rumah Pendidikan Qur'an Imarah" }}</p>
@@ -48,8 +75,8 @@
     <p class="ribbon">{{ $settings['hero_ribbon'] ?? 'Dewasa & Orang Tua' }}</p>
     <p class="tagline">{{ $settings['hero_tagline'] ?? 'Tidak ada kata terlambat untuk belajar ngaji.' }}</p>
     <div class="hero-actions">
-      <a class="btn btn-wa" href="{{ $waLink }}" target="_blank" rel="noopener">
-        {!! str_replace('{SIZE}', '20', $waIcon) !!}
+      <a class="btn btn-wa" href="{{ route('guru.register.form') }}">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 12c2.7 0 4.9-2.2 4.9-4.9S14.7 2.2 12 2.2 7.1 4.4 7.1 7.1 9.3 12 12 12Zm0 2.5c-3.3 0-9.8 1.6-9.8 4.9v2.4h19.6v-2.4c0-3.3-6.5-4.9-9.8-4.9Z"/></svg>
         Daftar Sekarang
       </a>
       <a class="btn btn-ghost" href="#program">Lihat Program</a>
@@ -86,6 +113,20 @@
   <div class="section-inner">
     <h2 class="section-title">{{ $settings['moments_title'] ?? 'Belajar Santai, Langsung di Rumah' }}</h2>
     <p class="section-desc">{{ $settings['moments_desc'] ?? '' }}</p>
+
+    <!-- Foto asli suasana belajar (diedit lewat admin: Galeri Foto) -->
+    <div class="photo-showcase" style="margin-top: 30px;">
+      @foreach ($galleryPhotos as $index => $photo)
+      <figure class="photo-card {{ $index % 2 === 0 ? 'tape-a' : 'tape-b' }}">
+        <div class="photo-frame">
+          <img src="{{ asset('storage/' . $photo->image_path) }}" alt="{{ $photo->caption ?? 'Suasana belajar mengaji' }}" loading="lazy">
+        </div>
+        @if($photo->caption)
+          <figcaption>{{ $photo->caption }}</figcaption>
+        @endif
+      </figure>
+      @endforeach
+    </div>
 
     <div class="moments-grid">
       @foreach ($moments as $index => $moment)
@@ -129,6 +170,21 @@
       {!! str_replace('{SIZE}', '22', $waIcon) !!}
       {{ $settings['whatsapp_number'] ?? '0821-600-6002' }}
     </a>
+
+    <!-- Foto kantor + lokasi (diedit lewat admin: Teks Hero & Umum) -->
+    <div class="visit-us">
+      <div class="visit-photo">
+        <img src="{{ asset('storage/' . ($settings['footer_photo'] ?? 'site/kantor-imarah.jpg')) }}" alt="Kantor {{ $settings['footer_org_name'] ?? 'Rumah Imarah' }}" loading="lazy">
+      </div>
+      <div class="visit-map">
+        <iframe
+          src="https://www.google.com/maps?q={{ urlencode($settings['maps_address'] ?? 'Rumah Pendidikan Quran Imarah Palembang') }}&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen></iframe>
+      </div>
+    </div>
+
     <div class="cta-meta">
       <span>{{ $settings['footer_org_name'] ?? "Rumah Pendidikan Qur'an Imarah" }}</span>
       <span class="dot">&bull;</span>
@@ -136,5 +192,6 @@
     </div>
   </div>
 </footer>
+
 </body>
 </html>
